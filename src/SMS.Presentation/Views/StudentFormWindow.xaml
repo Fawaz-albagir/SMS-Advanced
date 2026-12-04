@@ -1,0 +1,122 @@
+<Window x:Class="SMS.Presentation.Views.StudentFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}" Width="800" Height="780" MinWidth="700" MinHeight="600"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource WindowStyle}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="{Binding WindowTitle}" Style="{StaticResource HeadingText}"/>
+            <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibility}}">
+                <Run Text="{DynamicResource SF_Number}"/><Run Text=": "/><Run Text="{Binding StudentNumber, Mode=OneWay}"/>
+            </TextBlock>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SF_Personal}" Style="{StaticResource SubheadingText}"/>
+                        <UniformGrid Columns="2" Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_NameAr}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding FullNameAr, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Name Arabic"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_NameEn}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding FullNameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Gender}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding GenderOptions}" SelectedItem="{Binding SelectedGender}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Dob}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding DateOfBirth, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Pob}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding PlaceOfBirth, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Nationality}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding Nationality, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_NationalId}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding NationalId, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Phone}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Address}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Text="{DynamicResource SF_Admission}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding AdmissionDate, Mode=TwoWay}"/>
+                        </StackPanel>
+                        </UniformGrid>
+
+                        <StackPanel Margin="0,4,0,0" Visibility="{Binding ShowClassPicker, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{DynamicResource SF_Class}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding ClassOptions}" SelectedItem="{Binding SelectedClass}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="{DynamicResource SF_ChoosePhoto}" Command="{Binding ChoosePhotoCommand}" Style="{StaticResource SecondaryButton}"/>
+                            <TextBlock Text="{DynamicResource SF_PhotoChosen}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="12,0,0,0"
+                                       Visibility="{Binding HasPhoto, Converter={StaticResource BoolToVisibility}}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="{Binding ShowGuardianSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SF_Guardian}" Style="{StaticResource SubheadingText}"/>
+                        <CheckBox Content="{DynamicResource SF_GExisting}" IsChecked="{Binding UseExistingGuardian}" Margin="0,8,0,0"/>
+
+                        <StackPanel Visibility="{Binding ShowNewGuardian, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{DynamicResource SF_GName}" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding GuardianName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="{DynamicResource SF_GPhone}" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding GuardianPhone, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding ShowExistingGuardian, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{DynamicResource SF_GFind}" Style="{StaticResource FieldLabel}"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="{DynamicResource Stu_Search}" Command="{Binding FindGuardianCommand}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
+                                <TextBox Text="{Binding GuardianSearch, UpdateSourceTrigger=PropertyChanged}">
+                                    <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding FindGuardianCommand}"/></TextBox.InputBindings>
+                                </TextBox>
+                            </DockPanel>
+                            <TextBlock Text="{DynamicResource SF_GPick}" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox ItemsSource="{Binding GuardianResults}" SelectedItem="{Binding SelectedGuardian}" DisplayMemberPath="FullNameAr"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{DynamicResource SF_GRelation}" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox ItemsSource="{Binding RelationOptions}" SelectedItem="{Binding SelectedRelation}" DisplayMemberPath="Label" MaxWidth="300" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{DynamicResource Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+            <Button Content="{DynamicResource Common_Save}" Command="{Binding SaveCommand}" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>

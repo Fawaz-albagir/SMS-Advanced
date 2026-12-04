@@ -1,0 +1,16 @@
+School Management System {VERSION}
+
+Included in this release
+  - Installer and portable edition (self-contained, offline).
+  - Arabic (default, right-to-left) and English interface.
+  - First-run setup wizard: school details, logo, administrator account, academic year, database check.
+  - Secure sign-in (Argon2id passwords, lockout, idle sign-out, audit log).
+  - Nine roles with granular permissions (editing screen comes later).
+
+Not included yet
+  Students, academics, staff, attendance, exams, finance, timetable, library, inventory, reports (PDF/Excel),
+  backup and restore, user-management and settings screens.
+
+Known limitations
+  - Installer text is English unless Arabic.isl is added to Inno Setup at build time.
+  - No built-in backup yet: copy the data folder manually while the program is closed (see Backup_Restore_Guide).

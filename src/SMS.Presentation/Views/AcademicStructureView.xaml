@@ -1,0 +1,422 @@
+<UserControl x:Class="SMS.Presentation.Views.AcademicStructureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="32,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="{DynamicResource Acd_Title}" Style="{StaticResource HeadingText}"/>
+        <TabControl Grid.Row="1" Margin="0,12,0,0">
+        <TabItem Header="{DynamicResource Acd_TabYears}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Years}">
+                <StackPanel Margin="0,16,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Years}" Style="{StaticResource SubheadingText}"/>
+                    <DataGrid ItemsSource="{Binding Years}" SelectedItem="{Binding SelectedYear, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="170"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Name}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Name}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding StartDate}" Width="140">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Start}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding EndDate}" Width="140">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_End}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding IsCurrent}" Width="90">
+                            <DataGridCheckBoxColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Current}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridCheckBoxColumn.HeaderTemplate>
+                        </DataGridCheckBoxColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_Name}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding YearName, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="170">
+                            <TextBlock Text="{DynamicResource F_Start}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding YearStart, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="170">
+                            <TextBlock Text="{DynamicResource F_End}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding YearEnd, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewYearCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveYearCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_SetCurrent}" Command="{Binding SetCurrentCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanApprove, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Terms}" Style="{StaticResource SubheadingText}"/>
+                    <DataGrid ItemsSource="{Binding Terms}" SelectedItem="{Binding SelectedTerm, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="140"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Name}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Name}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding StartDate}" Width="140">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Start}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding EndDate}" Width="140">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_End}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding SortOrder}" Width="80">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Order}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_Name}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding TermName, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="170">
+                            <TextBlock Text="{DynamicResource F_Start}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding TermStart, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="170">
+                            <TextBlock Text="{DynamicResource F_End}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <DatePicker SelectedDate="{Binding TermEnd, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="80">
+                            <TextBlock Text="{DynamicResource F_Order}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding TermOrder, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewTermCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveTermCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Command="{Binding DeleteTermCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <TextBlock Text="{Binding InfoText}" Foreground="{StaticResource SuccessBrush}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{DynamicResource Acd_TabStages}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Stages}">
+                <StackPanel Margin="0,16,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Stages}" Style="{StaticResource SubheadingText}"/>
+                    <DataGrid ItemsSource="{Binding Stages}" SelectedItem="{Binding SelectedStage, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="140"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding NameAr}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameAr}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding NameEn}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameEn}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding SortOrder}" Width="80">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Order}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding IsActive}" Width="80">
+                            <DataGridCheckBoxColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Active}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridCheckBoxColumn.HeaderTemplate>
+                        </DataGridCheckBoxColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameAr}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding StageNameAr, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameEn}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding StageNameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="80">
+                            <TextBlock Text="{DynamicResource F_Order}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding StageOrder, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,24,16,8"><CheckBox Content="{DynamicResource F_Active}" IsChecked="{Binding StageActive}" Margin="0,8,0,0"/></StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewStageCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveStageCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Command="{Binding DeleteStageCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Grades}" Style="{StaticResource SubheadingText}"/>
+                    <DataGrid ItemsSource="{Binding Grades}" SelectedItem="{Binding SelectedGrade, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="170"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding NameAr}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameAr}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding NameEn}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameEn}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding SortOrder}" Width="80">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Order}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding IsActive}" Width="80">
+                            <DataGridCheckBoxColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Active}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridCheckBoxColumn.HeaderTemplate>
+                        </DataGridCheckBoxColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameAr}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding GradeNameAr, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameEn}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding GradeNameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="80">
+                            <TextBlock Text="{DynamicResource F_Order}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding GradeOrder, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="260">
+                            <TextBlock Text="{DynamicResource F_NextGrade}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding NextGradeOptions}" SelectedItem="{Binding SelectedNextGrade}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,24,16,8"><CheckBox Content="{DynamicResource F_Active}" IsChecked="{Binding GradeActive}" Margin="0,8,0,0"/></StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewGradeCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveGradeCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Command="{Binding DeleteGradeCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <TextBlock Text="{Binding InfoText}" Foreground="{StaticResource SuccessBrush}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{DynamicResource Acd_TabClasses}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Classes}">
+                <StackPanel Margin="0,16,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Classes}" Style="{StaticResource SubheadingText}"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="240">
+                            <TextBlock Text="{DynamicResource Acd_Year}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding YearOptions}" SelectedItem="{Binding SelectedYear}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <DataGrid ItemsSource="{Binding Classes}" SelectedItem="{Binding SelectedClass, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="220"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding GradeNameAr}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Grade}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Name}" Width="120">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Name}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Capacity}" Width="140">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Capacity}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding EnrolledCount}" Width="90">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource Stu_Total}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="220">
+                            <TextBlock Text="{DynamicResource F_Grade}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding GradeOptions}" SelectedItem="{Binding SelectedGrade}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="150">
+                            <TextBlock Text="{DynamicResource F_Name}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding ClassName, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="120">
+                            <TextBlock Text="{DynamicResource F_Capacity}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding Capacity, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewClassCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveClassCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Command="{Binding DeleteClassCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Btn_Copy}" Style="{StaticResource SubheadingText}"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="240">
+                            <TextBlock Text="{DynamicResource Acd_CopyFrom}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding YearOptions}" SelectedItem="{Binding CopySourceYear}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_Copy}" Command="{Binding CopyClassesCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <TextBlock Text="{Binding InfoText}" Foreground="{StaticResource SuccessBrush}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{DynamicResource Acd_TabSubjects}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Subjects}">
+                <StackPanel Margin="0,16,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_Subjects}" Style="{StaticResource SubheadingText}"/>
+                    <DataGrid ItemsSource="{Binding Subjects}" SelectedItem="{Binding SelectedSubject, Mode=TwoWay}" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" Height="170"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Code}" Width="110">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Code}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding NameAr}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameAr}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding NameEn}" Width="*">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_NameEn}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding IsActive}" Width="80">
+                            <DataGridCheckBoxColumn.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{DynamicResource F_Active}" FontWeight="SemiBold"/></DataTemplate>
+                            </DataGridCheckBoxColumn.HeaderTemplate>
+                        </DataGridCheckBoxColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="120">
+                            <TextBlock Text="{DynamicResource F_Code}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameAr}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding NameAr, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" MinWidth="200">
+                            <TextBlock Text="{DynamicResource F_NameEn}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <TextBox Text="{Binding NameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,24,16,8"><CheckBox Content="{DynamicResource F_Active}" IsChecked="{Binding Active}" Margin="0,8,0,0"/></StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_New}" Command="{Binding NewSubjectCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveSubjectCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanCreate}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Command="{Binding DeleteSubjectCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                    <TextBlock Text="{DynamicResource Acd_GradeSubjects}" Style="{StaticResource SubheadingText}"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <StackPanel Margin="0,0,16,8" MinWidth="240">
+                            <TextBlock Text="{DynamicResource F_Grade}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
+                            <ComboBox ItemsSource="{Binding GradeOptions}" SelectedItem="{Binding SelectedGrade}" DisplayMemberPath="Label"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <DataGrid ItemsSource="{Binding GradeRows}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="220"
+                              RowHeight="30" Background="White" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="{StaticResource BorderBrush}" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Binding="{Binding Included, UpdateSourceTrigger=PropertyChanged}" Width="90">
+                                <DataGridCheckBoxColumn.HeaderTemplate><DataTemplate><TextBlock Text="{DynamicResource Acd_Included}" FontWeight="SemiBold"/></DataTemplate></DataGridCheckBoxColumn.HeaderTemplate>
+                            </DataGridCheckBoxColumn>
+                            <DataGridTextColumn Binding="{Binding Name}" Width="*" IsReadOnly="True">
+                                <DataGridTextColumn.HeaderTemplate><DataTemplate><TextBlock Text="{DynamicResource Acd_Subjects}" FontWeight="SemiBold"/></DataTemplate></DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Periods, UpdateSourceTrigger=PropertyChanged}" Width="150">
+                                <DataGridTextColumn.HeaderTemplate><DataTemplate><TextBlock Text="{DynamicResource Acd_Periods}" FontWeight="SemiBold"/></DataTemplate></DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Compulsory, UpdateSourceTrigger=PropertyChanged}" Width="110">
+                                <DataGridCheckBoxColumn.HeaderTemplate><DataTemplate><TextBlock Text="{DynamicResource Acd_Compulsory}" FontWeight="SemiBold"/></DataTemplate></DataGridCheckBoxColumn.HeaderTemplate>
+                            </DataGridCheckBoxColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Button Content="{DynamicResource Btn_Save}" Command="{Binding SaveGradeSubjectsCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" IsEnabled="{Binding CanEdit}"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <TextBlock Text="{Binding InfoText}" Foreground="{StaticResource SuccessBrush}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

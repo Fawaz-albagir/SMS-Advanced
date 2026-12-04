@@ -1,0 +1,260 @@
+<Window x:Class="SMS.Presentation.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SMS.Presentation.ViewModels"
+        xmlns:views="clr-namespace:SMS.Presentation.Views"
+        Title="{DynamicResource App_Title}"
+        Width="1280" Height="780" MinWidth="960" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Style="{StaticResource WindowStyle}">
+    <Window.Resources>
+        <!-- One page view per module view model. -->
+        <DataTemplate DataType="{x:Type vm:StudentsViewModel}">
+            <views:StudentsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AcademicStructureViewModel}">
+            <views:AcademicStructureView/>
+        </DataTemplate>
+
+        <SolidColorBrush x:Key="SidebarMutedBrush" Color="#A9B8D1"/>
+
+        <!-- Group title in the sidebar (click to expand/collapse). -->
+        <Style x:Key="SectionHeaderButton" TargetType="Button" BasedOn="{StaticResource NavButton}">
+            <Setter Property="Foreground" Value="{StaticResource SidebarMutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,12,16,6"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <!-- Small flat button for the top bar (glyph or text). -->
+        <Style x:Key="TopBarButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource NavyBrush}"/>
+            <Setter Property="MinWidth" Value="36"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#EEF2F7"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource TealBrush}"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Breadcrumb "Home" link. -->
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource TealDarkBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="Txt" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Txt" Property="TextDecorations" Value="Underline"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Txt" Property="TextDecorations" Value="Underline"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="NavItemTemplate">
+            <Button x:Name="NavBtn" Content="{Binding Title}" Style="{StaticResource NavButton}" Padding="20,9"
+                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                    CommandParameter="{Binding}" AutomationProperties.Name="{Binding Title}"/>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter TargetName="NavBtn" Property="Background" Value="{StaticResource NavyLightBrush}"/>
+                    <Setter TargetName="NavBtn" Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NavSectionTemplate">
+            <StackPanel>
+                <Button Style="{StaticResource SectionHeaderButton}" Command="{Binding ToggleCommand}" AutomationProperties.Name="{Binding Title}">
+                    <DockPanel LastChildFill="True">
+                        <TextBlock DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Foreground="{StaticResource SidebarMutedBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="&#xE70D;"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsExpanded}" Value="True"><Setter Property="Text" Value="&#xE70E;"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Title}"/>
+                    </DockPanel>
+                </Button>
+                <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource NavItemTemplate}"
+                              Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Sidebar ================= -->
+        <Border Grid.Column="0" Width="256" Background="{StaticResource NavyBrush}"
+                Visibility="{Binding IsSidebarVisible, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="16,22,16,12">
+                    <Image Source="{Binding Logo}" MaxHeight="56" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                    <TextBlock Text="{Binding SchoolName}" Foreground="White" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ItemsControl ItemsSource="{Binding Sections}" ItemTemplate="{StaticResource NavSectionTemplate}" Margin="0,0,0,16"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= Right side: top bar + workspace ================= -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" Style="{StaticResource TopBarButton}" Command="{Binding ToggleSidebarCommand}"
+                            ToolTip="{DynamicResource Top_ToggleMenu}" AutomationProperties.Name="{DynamicResource Top_ToggleMenu}">
+                        <TextBlock Text="&#xE700;" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                    </Button>
+
+                    <!-- Page title and breadcrumb -->
+                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding ShowBreadcrumb, Converter={StaticResource BoolToVisibility}}" Margin="0,0,0,2">
+                            <Button Content="{DynamicResource Main_Home}" Style="{StaticResource LinkButton}" Command="{Binding GoHomeCommand}"/>
+                            <TextBlock Text="{Binding BreadcrumbSeparator}" Foreground="{StaticResource TextMutedBrush}" Margin="8,0"/>
+                            <TextBlock Text="{Binding BreadcrumbGroup}" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding PageTitle}" Style="{StaticResource HeadingText}" FontSize="20" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <!-- Global search (students) -->
+                    <Grid Grid.Column="2" Margin="8,0" VerticalAlignment="Center" Width="280"
+                          Visibility="{Binding CanSearchStudents, Converter={StaticResource BoolToVisibility}}">
+                        <TextBox x:Name="GlobalSearchBox" Text="{Binding GlobalSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="30,4,8,4"
+                                 AutomationProperties.Name="{DynamicResource Top_SearchHint}" ToolTip="{DynamicResource Top_SearchHint}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SearchCommand}"/>
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Left"
+                                   VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False"/>
+                        <TextBlock Text="{DynamicResource Top_SearchHint}" Foreground="{StaticResource TextMutedBrush}" IsHitTestVisible="False"
+                                   HorizontalAlignment="Left" VerticalAlignment="Center" Margin="32,0,8,0" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=GlobalSearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+
+                    <!-- Language -->
+                    <ComboBox Grid.Column="3" Width="120" Margin="8,0" VerticalAlignment="Center" SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Top_Language}" ToolTip="{DynamicResource Top_Language}">
+                        <ComboBoxItem Content="العربية"/>
+                        <ComboBoxItem Content="English"/>
+                    </ComboBox>
+
+                    <!-- User menu -->
+                    <Button x:Name="UserMenuButton" Grid.Column="4" Style="{StaticResource TopBarButton}" Margin="4,0,0,0"
+                            ToolTip="{DynamicResource Top_UserMenu}" AutomationProperties.Name="{DynamicResource Top_UserMenu}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding UserFullName}" Margin="8,0,0,0" VerticalAlignment="Center" MaxWidth="160" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <Button.ContextMenu>
+                            <ContextMenu FlowDirection="{DynamicResource AppFlowDirection}">
+                                <MenuItem Header="{Binding UserFullName}" IsEnabled="False" FontWeight="SemiBold"/>
+                                <Separator/>
+                                <MenuItem Header="{DynamicResource Main_SignOut}" Command="{Binding SignOutCommand}"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Workspace: a module page, or the Home page -->
+            <Grid Grid.Row="1">
+                <ContentControl Content="{Binding CurrentPage}" Visibility="{Binding IsPageVisible, Converter={StaticResource BoolToVisibility}}" IsTabStop="False"/>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsHomeVisible, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Margin="32,28">
+                        <TextBlock Style="{StaticResource MutedText}">
+                            <Run Text="{DynamicResource Main_Welcome}"/><Run Text=" "/><Run Text="{Binding UserFullName, Mode=OneWay}"/>
+                        </TextBlock>
+
+                        <Border Style="{StaticResource ErrorBanner}" Margin="0,16,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <WrapPanel Margin="0,20,0,0">
+                            <Border Style="{StaticResource Card}" Width="300" Margin="0,0,16,16">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Main_School}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Text="{Binding SchoolName}" Style="{StaticResource SubheadingText}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Width="300" Margin="0,0,16,16">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Main_Year}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Text="{Binding AcademicYear}" Style="{StaticResource SubheadingText}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Width="300" Margin="0,0,16,16">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Main_Database}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Text="{Binding DatabaseStatus}" Style="{StaticResource SubheadingText}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Width="300" Margin="0,0,16,16">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Main_Mode}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Text="{Binding ModeText}" Style="{StaticResource SubheadingText}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" Width="616" Margin="0,0,16,16">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Main_DataFolder}" Style="{StaticResource MutedText}"/>
+                                    <TextBox Text="{Binding DataFolder, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" FlowDirection="LeftToRight" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

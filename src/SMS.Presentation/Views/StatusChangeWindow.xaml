@@ -1,0 +1,48 @@
+<Window x:Class="SMS.Presentation.Views.StatusChangeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Sts_Title}" Width="520" Height="560" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource WindowStyle}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="{DynamicResource Sts_Title}" Style="{StaticResource HeadingText}"/>
+            <TextBlock Text="{Binding StudentName}" Style="{StaticResource SubheadingText}" Margin="0,8,0,0"/>
+            <TextBlock Text="{Binding CurrentStatusText}" Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+
+            <TextBlock Text="{DynamicResource Sts_NoOptions}" Foreground="{StaticResource DangerBrush}" Margin="0,16,0,0" TextWrapping="Wrap">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasOptions}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <TextBlock Text="{DynamicResource Sts_NewStatus}" Style="{StaticResource FieldLabel}"/>
+            <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" DisplayMemberPath="Label"/>
+            <TextBlock Text="{DynamicResource Sts_Date}" Style="{StaticResource FieldLabel}"/>
+            <DatePicker SelectedDate="{Binding Date, Mode=TwoWay}"/>
+            <TextBlock Text="{DynamicResource Sts_Reason}" Style="{StaticResource FieldLabel}"/>
+            <TextBox Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" MinHeight="64" TextWrapping="Wrap"/>
+            <StackPanel Visibility="{Binding ShowOtherSchool, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{DynamicResource Sts_OtherSchool}" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding OtherSchool, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource ErrorBanner}" Margin="0,12,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap"/>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{DynamicResource Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+            <Button Content="{DynamicResource Common_Apply}" Command="{Binding ApplyCommand}" IsDefault="True" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>
